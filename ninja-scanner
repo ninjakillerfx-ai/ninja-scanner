@@ -1,0 +1,22 @@
+const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+let latestSignal = {};
+
+app.post("/signal", (req, res) => {
+    latestSignal = req.body;
+    console.log("Signal:", latestSignal);
+    res.json({ status: "ok" });
+});
+
+app.get("/signal", (req, res) => {
+    res.json(latestSignal);
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log("Server running...");
+});
